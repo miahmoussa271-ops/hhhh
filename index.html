@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#dfd0b2">
+  <meta name="description" content="童年经典《图画捉迷藏》原版线描珍藏合集：15 张实拍经典画页，按画面复杂度分为 豆包、DeepSeek、GPT、Claude 四大难度段位，每关 1 次免费提示，答脑筋急转弯赢额外提示！">
+  <title>图画捉迷藏 · 经典线描珍藏册</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7efdc' stroke='%23c43a2b' stroke-width='4'/%3E%3Ccircle cx='28' cy='28' r='14' fill='none' stroke='%231f1a17' stroke-width='4'/%3E%3Cline x1='39' y1='39' x2='52' y2='52' stroke='%23c43a2b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="desk-backdrop" aria-hidden="true"></div>
+
+  <!-- VIEW 1: VINTAGE BOOKLET COVER & AI TIER DIRECTORY -->
+  <div id="home-view" class="home-view">
+    <header class="site-header">
+      <div class="site-brand">
+        <span class="brand-stamp" aria-hidden="true">藏</span>
+        <div class="brand-text">
+          <p class="brand-kicker">CLASSIC HIDDEN PICTURES BOOKLET</p>
+          <p class="brand-name">童年图画捉迷藏 · 珍藏册</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="home-sound-btn" aria-label="切换音效">
+          <span class="sound-icon" aria-hidden="true">🔊</span>
+          <span class="btn-label">纸笔音效</span>
+        </button>
+        <button type="button" class="pill-btn" id="home-about-btn">
+          玩法说明
+        </button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <section class="booklet-showcase" aria-labelledby="cover-main-title">
+        <article class="booklet-cover">
+          <div class="booklet-spine" aria-hidden="true">
+            <span class="staple"></span>
+            <span class="staple"></span>
+            <span class="staple"></span>
+          </div>
+
+          <div class="booklet-body">
+            <div class="cover-top-bar">
+              <span class="issue-badge">全 15 页实拍原版线稿 · 236 件藏品</span>
+              <span class="bilingual-badge">每关 1 次免费提示 · 脑筋急转弯续提示</span>
+            </div>
+
+            <div class="cover-hero">
+              <p class="cover-en-sub">AUTHENTIC PEN &amp; INK HIDDEN PICTURES</p>
+              <h1 id="cover-main-title" class="cover-title" tabindex="-1">
+                <span class="title-char">图</span><span class="title-char">画</span><span class="title-char">捉</span><span class="title-char">迷</span><span class="title-char">藏</span>
+              </h1>
+              <p class="cover-tagline">纯正童年黑白线描画册 · 按画面复杂程度分为 <strong>豆包 → DeepSeek → GPT → Claude</strong> 四大挑战段位</p>
+            </div>
+
+            <!-- Overall Booklet Progress Strip -->
+            <div class="cover-progress-strip" aria-live="polite">
+              <div class="progress-stat">
+                <span class="stat-label" id="cover-progress-label">全册寻物总进度</span>
+                <strong id="total-found-count" class="stat-value">0 / 236</strong>
+              </div>
+              <div class="progress-stat">
+                <span class="stat-label">已通关画页</span>
+                <strong id="total-pages-count" class="stat-value">0 / 15 页</strong>
+              </div>
+              <div class="progress-stat">
+                <span class="stat-label">小红花收集</span>
+                <strong id="total-flowers-count" class="stat-value">✿ 0 / 45</strong>
+              </div>
+              <button type="button" class="primary-start-btn" id="quick-play-btn">
+                翻开画册开始 →
+              </button>
+            </div>
+
+            <!-- 4 AI Difficulty Chapters Selector -->
+            <section class="diff-section" aria-labelledby="diff-heading">
+              <div class="diff-heading-row">
+                <h2 id="diff-heading" class="toc-heading">按画面复杂度选择难度段位</h2>
+                <button type="button" class="show-all-pill" id="show-all-tiers-btn" aria-pressed="false">
+                  查看全册 15 页
+                </button>
+              </div>
+              <div id="tier-selector" class="tier-selector" role="tablist" aria-label="四大难度段位"></div>
+              <div id="tier-banner" class="tier-banner" aria-live="polite"></div>
+            </section>
+
+            <!-- Filtered Level Cards Directory -->
+            <div class="toc-section">
+              <div class="toc-heading-row">
+                <h2 id="toc-list-heading" class="toc-heading">本段位画页目录</h2>
+                <span id="toc-list-hint" class="toc-hint">点任意画页立即翻开挑战</span>
+              </div>
+              <ul id="level-grid" class="level-grid" role="list"></ul>
+            </div>
+
+            <footer class="cover-footer-meta">
+              <span>原汁原味纸质画册手感 · 支持放大镜与 90° 转纸</span>
+              <span>献给每一个曾趴在课桌上找图的你</span>
+            </footer>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>童年图画捉迷藏珍藏册 · 手机双指缩放 / 电脑滚轮与光学放大镜皆可畅玩</p>
+    </footer>
+  </div>
+
+  <!-- VIEW 2: REALISTIC BOOKLET PAGE STAGE -->
+  <div id="game-view" class="game-view" hidden>
+    <header class="game-topbar">
+      <div class="topbar-nav">
+        <button type="button" class="icon-btn back-btn" id="back-home-btn" aria-label="返回画册目录">
+          <span aria-hidden="true">←</span>
+          <span>目录</span>
+        </button>
+        <div class="page-stepper" role="group" aria-label="翻页切换">
+          <button type="button" class="step-page-btn" id="prev-page-btn" title="翻到上一页" aria-label="上一页">‹</button>
+          <span id="game-page-no" class="page-chip">P.01</span>
+          <button type="button" class="step-page-btn" id="next-page-btn" title="翻到下一页" aria-label="下一页">›</button>
+        </div>
+      </div>
+
+      <div class="game-title-block">
+        <div class="game-title-row">
+          <h1 id="game-level-title" class="game-level-title" tabindex="-1">我的房间</h1>
+          <span id="game-tier-badge" class="tier-badge" data-tier="doubao">豆包 · 入门级</span>
+        </div>
+        <div class="game-progress-track" aria-hidden="true">
+          <div id="game-progress-fill" class="game-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="game-meta-group">
+        <div class="found-badge" aria-live="polite" title="已找到 / 总藏品">
+          <strong id="game-found-counter">0</strong>/<span id="game-total-counter">9</span>
+        </div>
+        <div class="timer-badge" id="game-timer" aria-label="本页用时">00:00</div>
+        <button type="button" class="icon-btn" id="game-sound-btn" aria-label="切换音效">
+          <span class="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-workspace">
+      <!-- Left / Top: Realistic Open Paper Sheet & Optical Loupe -->
+      <section class="stage-column" aria-label="图画捉迷藏画纸区">
+        <div id="paper-viewport" class="paper-viewport">
+          <div id="paper-sheet" class="paper-sheet">
+            <div class="paper-grain" aria-hidden="true"></div>
+            <div class="paper-margin-header">
+              <span id="sheet-tier-meta" class="sheet-era">豆包 · 入门级</span>
+              <span id="sheet-page-no" class="sheet-page-no">第 01 页 · 共 9 件</span>
+            </div>
+            <div id="svg-mount" class="svg-mount"></div>
+            <div class="paper-margin-footer">
+              <p id="sheet-story" class="sheet-story"></p>
+            </div>
+            <div id="cleared-stamp" class="cleared-stamp" hidden aria-hidden="true">眼力满分</div>
+          </div>
+
+          <!-- Optical Brass Magnifier Loupe -->
+          <div id="paper-loupe" class="paper-loupe" hidden aria-hidden="true">
+            <div id="loupe-inner" class="loupe-inner"></div>
+            <div class="loupe-crosshair"></div>
+          </div>
+
+          <!-- Floating Discovery / Clue Toast -->
+          <div id="stage-toast" class="stage-toast" role="status" aria-live="polite" hidden></div>
+
+          <!-- First-time gesture helper pill -->
+          <div id="gesture-tip" class="gesture-tip">双指或滚轮缩放 · 双击放大 · 点到藏品自动用红铅笔圈出</div>
+        </div>
+
+        <!-- Tactile Stationery Desk Toolbar -->
+        <div class="stationery-toolbar" role="toolbar" aria-label="看图辅助工具栏">
+          <button type="button" class="tool-btn" id="tool-loupe-btn" aria-pressed="false" title="开启光学放大镜仔细观察细节">
+            <span class="tool-ico" aria-hidden="true">🔎</span>
+            <span>放大镜</span>
+          </button>
+          <button type="button" class="tool-btn" id="tool-rotate-btn" title="把画册转 90° 倒着看更容易打破伪装">
+            <span class="tool-ico" aria-hidden="true">↻</span>
+            <span>转纸 90°</span>
+          </button>
+          <button type="button" class="tool-btn" id="tool-zoom-in-btn" aria-label="放大画纸">
+            <span class="tool-ico" aria-hidden="true">＋</span>
+            <span>放大</span>
+          </button>
+          <button type="button" class="tool-btn" id="tool-zoom-out-btn" aria-label="缩小画纸">
+            <span class="tool-ico" aria-hidden="true">－</span>
+            <span>缩小</span>
+          </button>
+          <button type="button" class="tool-btn" id="tool-reset-btn" aria-label="复原画纸视角">
+            <span class="tool-ico" aria-hidden="true">⟲</span>
+            <span>复原</span>
+          </button>
+          <button type="button" class="tool-btn tool-hint" id="tool-hint-btn">
+            <span class="tool-ico" id="tool-hint-ico" aria-hidden="true">💡</span>
+            <span id="tool-hint-label">免费提示 (1)</span>
+          </button>
+          <button type="button" class="tool-btn tool-color" id="tool-color-btn" hidden>
+            <span class="tool-ico" aria-hidden="true">🖍</span>
+            <span id="tool-color-label">复古暖彩</span>
+          </button>
+          <button type="button" class="tool-btn tool-cert" id="tool-cert-btn" hidden>
+            <span class="tool-ico" aria-hidden="true">🏅</span>
+            <span>领奖状</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right / Bottom: Authentic Illustrated Margin Checklist -->
+      <aside class="checklist-panel" aria-labelledby="checklist-heading">
+        <div class="checklist-header">
+          <div class="checklist-title-wrap">
+            <h2 id="checklist-heading" class="checklist-heading">你能找到这些藏起来的东西吗？</h2>
+            <p id="checklist-sub" class="checklist-sub">点选下方物品可锁定为当前搜寻目标，配合「提示」精准定位</p>
+          </div>
+          <div class="checklist-actions">
+            <button type="button" class="mini-reset-btn" id="reveal-answers-btn">看答案</button>
+            <button type="button" class="mini-reset-btn" id="restart-level-btn">重玩本页</button>
+          </div>
+        </div>
+        <ul id="items-checklist" class="items-checklist" role="list"></ul>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL 1: HOW TO PLAY -->
+  <dialog id="about-dialog" class="vintage-dialog" closedby="any" aria-labelledby="about-title">
+    <div class="dialog-paper">
+      <div class="dialog-header">
+        <h1 id="about-title" class="dialog-title">珍藏画册游玩指南</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭弹窗">✕</button>
+        </form>
+      </div>
+      <div class="dialog-content">
+        <p class="dialog-lead">完美复刻小时候书摊最火的《图画捉迷藏》黑白线描游戏册！所有藏品都借用树枝、衣褶、水花、阴影的轮廓巧妙伪装在原图里。</p>
+        <ol class="guide-list">
+          <li><strong>四大画面复杂度段位：</strong>
+            全部 15 张实拍经典原图按画面繁复度分为 <strong>豆包（入门）→ DeepSeek（进阶）→ GPT（烧脑）→ Claude（终极密集）</strong> 四档，越往后线条越密、伪装越绝！
+          </li>
+          <li><strong>每关 1 次免费提示 + 脑筋急转弯续命：</strong>
+            每页都赠送 <strong>1 次免费提示</strong>（可先点一下右侧清单里卡住的某件物品再点提示，精准为你圈出方位）。免费次数用完后，只要答对一道<strong>童年脑筋急转弯</strong>就能立刻再领 1 次提示！
+          </li>
+          <li><strong>放大镜、双指缩放与 90° 转纸：</strong>
+            开启工具栏的「🔎 放大镜」可像真放大镜一样贴着纸面细看；手机支持双指缩放与双击放大；遇到倒立隐藏的物品（比如双页跨版《享受生活》），点「↻ 转纸 90°」把画册倒过来往往一眼秒破！
+          </li>
+          <li><strong>红铅笔圈图与小红花奖状：</strong>
+            全部找齐后会自动盖上通关红印章，并能生成专属段位认证的<strong>复古小红花奖状 PNG</strong>，长按保存发给朋友比拼用时！
+          </li>
+        </ol>
+      </div>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" class="primary-start-btn" autofocus>翻开画册找图！</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: BRAIN TEASER FOR BONUS HINT -->
+  <dialog id="teaser-dialog" class="vintage-dialog" closedby="any" aria-labelledby="teaser-title">
+    <div class="dialog-paper teaser-paper">
+      <div class="dialog-header">
+        <span class="victory-kicker">BRAIN TEASER · 课间脑筋急转弯</span>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭脑筋急转弯">✕</button>
+        </form>
+      </div>
+
+      <h1 id="teaser-title" class="dialog-title">答对一题，立得 +1 次提示机会！</h1>
+      <p class="teaser-sub">本页免费提示已用完，动动小脑瓜就能解锁新线索：</p>
+
+      <div id="teaser-card" class="teaser-card">
+        <div class="teaser-q-badge">急转弯题目</div>
+        <p id="teaser-question" class="teaser-question"></p>
+        <div id="teaser-options" class="teaser-options" role="group" aria-label="脑筋急转弯选项"></div>
+      </div>
+
+      <div id="teaser-feedback" class="teaser-feedback" hidden aria-live="polite"></div>
+
+      <div class="teaser-footer-actions">
+        <button type="button" class="action-btn" id="teaser-swap-btn">🔄 换一道题</button>
+        <button type="button" class="primary-start-btn" id="teaser-use-now-btn" hidden>
+          💡 立即使用提示圈出线索 →
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: LEVEL CLEARED & RETRO CERTIFICATE -->
+  <dialog id="victory-dialog" class="vintage-dialog" closedby="any" aria-labelledby="victory-title">
+    <div class="dialog-paper victory-paper">
+      <div class="dialog-header">
+        <span id="victory-tier-badge" class="victory-kicker">PAGE COMPLETED · 本页通关</span>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭通关弹窗">✕</button>
+        </form>
+      </div>
+
+      <div class="victory-hero">
+        <div id="victory-flowers" class="victory-flowers" aria-label="小红花评价"></div>
+        <h1 id="victory-title" class="dialog-title">全页找齐啦！</h1>
+        <p id="victory-subtitle" class="victory-subtitle"></p>
+      </div>
+
+      <div class="victory-stats">
+        <div class="v-stat">
+          <span>通关用时</span>
+          <strong id="v-time">00:00</strong>
+        </div>
+        <div class="v-stat">
+          <span>误点次数</span>
+          <strong id="v-misses">0 次</strong>
+        </div>
+        <div class="v-stat">
+          <span>使用提示</span>
+          <strong id="v-hints">0 次</strong>
+        </div>
+      </div>
+
+      <div id="cert-preview-wrap" class="cert-preview-wrap" hidden>
+        <img id="cert-preview-img" class="cert-preview-img" alt="小红花通关奖状">
+        <p class="cert-tip">📱 手机长按上方奖状即可保存图片，发给好友看看谁能破你的纪录！</p>
+      </div>
+
+      <div class="victory-actions">
+        <button type="button" class="action-btn action-cert" id="gen-cert-btn">
+          🏅 生成小红花奖状
+        </button>
+        <a id="download-cert-link" class="action-btn action-download" download="图画捉迷藏-小红花奖状.png" hidden>
+          ⬇ 下载奖状 PNG
+        </a>
+        <button type="button" class="action-btn" id="share-challenge-btn">
+          📋 复制本关挑战链接
+        </button>
+        <button type="button" class="action-btn action-color" id="view-colored-btn">
+          🖍 留在本页看全图
+        </button>
+        <button type="button" class="primary-start-btn" id="next-level-btn" autofocus>
+          翻到下一页 →
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/certificate.js"></script>
+  <script defer src="./js/brain-teasers.js"></script>
+  <script defer src="./js/icons-data.js"></script>
+  <script defer src="./js/scenes.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
